@@ -2,6 +2,6 @@
 Created by Nick Otmazgin
 """
 
-__version__ = "1.6.8"
+__version__ = "1.6.9"
 __author__ = "Nick Otmazgin"
 __license__ = "MIT"

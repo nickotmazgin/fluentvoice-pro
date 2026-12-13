@@ -9,7 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.6.8] - 2026-12-13
+## [1.6.9] - 2026-12-13
+
+### Fixed
+- **Offline Piper voices speak in the portable EXE and the Microsoft Store app.** The 1.6.8 build picked up piper-tts 1.9, which moved its pronunciation data (espeak-ng) to a new folder that the build did not include, so Piper voices could not speak there. 1.6.8 was withdrawn before it reached the Store, winget or Scoop. piper-tts is now kept on the tested 1.8 line, and the build stops if the data is missing. Running from source was not affected.
+
+## [1.6.8] - 2026-12-13 [withdrawn]
+
+Withdrawn: its EXE and MSIX lacked Piper's espeak-ng data (fixed in 1.6.9). Its changes ship in 1.6.9.
 
 ### Fixed
 - **Offline Piper voices download again.** From November 2026 the Piper project retrained many voices and replaced their files, so 19 of the 28 Piper voices (Joe, Alba, Dave, Siwis, Paola, Faber, Denis, Dmitri, Shaul, Kareem and others) failed their SHA-256 check and could not be downloaded. Voices are now fetched from a fixed commit of the voices repository, so they are exactly the files that were checked, and a later change on the server can no longer break them. Voices you already downloaded are not affected.
