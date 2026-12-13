@@ -80,7 +80,7 @@ def test_cjk_characters_outweigh_latin_brand_names(text, expected):
 
 @pytest.mark.parametrize("text, code, name", [
     ("Dit is een korte zin in het Nederlands om de taaldetectie te testen vandaag.", "nl", "Dutch"),
-    ("To jest krótkie zdanie po polsku, które sprawdza wykrywanie języka w programie.", "pl", "Polish"),
+    ("Toto je krátká česká věta, která testuje rozpoznávání jazyka v tomto programu.", "cs", "Czech"),
     ("Bu, programdaki dil algılamasını test etmek için yazılmış kısa bir Türkçe cümledir.", "tr", "Turkish"),
     ("Đây là một câu ngắn bằng tiếng Việt để kiểm tra tính năng nhận diện ngôn ngữ.", "vi", "Vietnamese"),
     ("Det här är en kort mening på svenska för att testa språkigenkänningen i programmet.", "sv", "Swedish"),

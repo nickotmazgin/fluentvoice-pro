@@ -9,8 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Added
+## [1.6.8] - 2026-12-13
 
+### Fixed
+- **Offline Piper voices download again.** From November 2026 the Piper project retrained many voices and replaced their files, so 19 of the 28 Piper voices (Joe, Alba, Dave, Siwis, Paola, Faber, Denis, Dmitri, Shaul, Kareem and others) failed their SHA-256 check and could not be downloaded. Voices are now fetched from a fixed commit of the voices repository, so they are exactly the files that were checked, and a later change on the server can no longer break them. Voices you already downloaded are not affected.
+
+### Added
+- **Polish** ([#94](https://github.com/nickotmazgin/fluentvoice-pro/issues/94), thanks @dopaminka): Marek (male) and Zofia (female) Microsoft online voices, auto-routing for Polish text, and three free offline Piper voices: Gosia (female), Darkman and MC Speech (male), all trained on CC0 recordings. Their speech was transcribed back with Whisper and matches the text. Now 82 online voices in 23 languages and 32 Piper voices. Multilingual voices keep Polish text, as they do for the other Latin-script languages.
 - **FluentVoice Pro is in winget.** `winget install NickOtmazgin.FluentVoicePro` installs the portable EXE ZIP (accepted into the Windows Package Manager on 25 November 2026, version 1.6.7). README: new Option D.
 
 ## [1.6.7] - 2026-11-08

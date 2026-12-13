@@ -2731,7 +2731,7 @@ class FluentVoiceSettingsWindow(ctk.CTk):
 
     # ------------------------------------------------------------------ Preferred Voices (compact)
     def _build_preferred_picker(self, parent):
-        """Language ▸ Voice: one row for all 22 languages, plus a summary of what was changed."""
+        """Language ▸ Voice: one row for every language, plus a summary of what was changed."""
         row = ctk.CTkFrame(parent, fg_color="transparent")
         row.pack(fill="x", padx=16, pady=(2, 4))
         names = list(voices.LANGUAGES.values())
@@ -2786,7 +2786,7 @@ class FluentVoiceSettingsWindow(ctk.CTk):
         if changed:
             text = "Changed from the defaults: " + " • ".join(changed)
         else:
-            text = "All 22 languages use their default voice. Pick a language to see or change its voice."
+            text = f"All {len(voices.LANGUAGES)} languages use their default voice. Pick a language to see or change its voice."
         self.pref_summary_lbl.configure(text=text)
 
     def _on_pref_voice_picked(self, label):
@@ -2841,7 +2841,8 @@ class FluentVoiceSettingsWindow(ctk.CTk):
             pady=(0, 12))
 
         # --- Microsoft online voices ---
-        ms = self._section_card(scroll, "☁ Microsoft online HD voices (80 voices • 22 languages • internet needed)")
+        ms = self._section_card(scroll, f"☁ Microsoft online HD voices ({len(voices.CATALOG)} voices • "
+                                         f"{len(voices.LANGUAGES)} languages • internet needed)")
         self._provider_text(
             ms,
             "The most natural voices, the same ones Microsoft Edge's Read Aloud uses. FluentVoice reaches them "

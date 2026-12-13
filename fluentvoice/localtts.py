@@ -123,8 +123,8 @@ def _piper_files(model: str) -> list[tuple[str, str, int, Path]]:
     path, sha, size, json_sha, json_size = cat.PIPER_MODELS[model]
     folder = PIPER_DIR / model
     return [
-        (cat.PIPER_BASE_URL + path, sha, size, folder / f"{model}.onnx"),
-        (cat.PIPER_BASE_URL + path + ".json", json_sha, json_size, folder / f"{model}.onnx.json"),
+        (cat.piper_url(model, path), sha, size, folder / f"{model}.onnx"),
+        (cat.piper_url(model, path + ".json"), json_sha, json_size, folder / f"{model}.onnx.json"),
     ]
 
 

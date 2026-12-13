@@ -50,7 +50,7 @@ Use after install or before cutting a release.
    - Voice & Speech: Language = Hebrew, Voice = Avri → the test box shows a right-aligned Hebrew sample → **Speak Test Text** plays Avri.
    - Direct Text Reader with Avri + English text → status shows `auto-routed for English text (your voice: Avri)`.
    - Ava Multilingual + a long Spanish paragraph → still Ava (no routing).
-   - Automation & System → Preferred Voices: pick any of the 22 languages in the Language ▸ Voice row; tray → Online HD Voices: World (Microsoft) has a submenu per language.
+   - Automation & System → Preferred Voices: pick any of the 23 languages in the Language ▸ Voice row; tray → Online HD Voices: World (Microsoft) has a submenu per language.
 
 10. **Notifications, offline voices, clicks (v1.4.22+)**
    - Tray → Voice → pick a voice: the toast header says **FluentVoice Pro** with the app icon (not "Python").
