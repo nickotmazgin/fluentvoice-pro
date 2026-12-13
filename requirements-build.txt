@@ -1,0 +1,45 @@
+# Exact versions for the release and MSIX builds (release-publish.yml, msix-build.yml).
+# requirements.txt keeps version ranges for running from source and for the unit tests;
+# builds install this file instead, so a new upstream version can't slip into a release
+# untested (v1.6.8: piper-tts 1.9 moved its data and the EXE could not speak).
+# Dependabot opens a PR per update; its CI builds the EXE and runs scripts/smoke_test_exe.ps1.
+# Python 3.12 (the build version). Generated from the v1.6.9 release build.
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+altgraph==0.17.5
+attrs==26.1.0
+certifi==2026.11.20
+colorama==0.4.6
+customtkinter==6.0.0
+darkdetect==0.8.0
+edge-tts==7.4.2
+flatbuffers==26.12.11
+frozenlist==1.8.0
+idna==3.22
+iniconfig==2.3.1
+langdetect==1.0.9
+multidict==7.2.1
+numpy==2.5.5
+onnxruntime==1.32.0
+packaging==26.4
+pathvalidate==3.3.1
+pefile==2024.8.26
+Pillow==13.0.0
+piper-tts==1.8.0
+pluggy==1.7.0
+propcache==0.5.4
+protobuf==7.37.0
+pygments==2.21.0
+pyinstaller-hooks-contrib==2026.11
+pyinstaller==6.22.3
+pystray==0.19.5
+pytest==9.2.0
+pywin32-ctypes==0.2.3
+pywin32==312
+sherpa-onnx-core==2.0.4
+sherpa-onnx==2.0.4
+six==1.17.0
+tabulate==0.10.0
+typing-extensions==4.16.0
+yarl==1.25.1
