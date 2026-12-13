@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Voice & Speech: the help text now lists Polish among the languages Multilingual voices read themselves (true since 1.6.9).
+
 ## [1.6.9] - 2026-12-13
 
 ### Fixed
