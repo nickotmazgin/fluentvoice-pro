@@ -25,8 +25,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install -U pip
-          python -m pip install -r requirements.txt
-          python -m pip install pytest pyinstaller
+          python -m pip install -r requirements-build.txt
 
       - name: Unit tests
         run: python -m pytest -q
@@ -35,6 +34,10 @@ jobs:
         shell: pwsh
         run: |
           powershell -ExecutionPolicy Bypass -File .\scripts\create-release-zips.ps1
+
+      - name: Smoke test the portable EXE (speaks with an offline voice)
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File .\scripts\smoke_test_exe.ps1
 
       - name: Build Microsoft Store package (MSIX, unsigned; the Store signs it)
         shell: pwsh

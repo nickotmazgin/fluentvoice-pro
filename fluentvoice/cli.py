@@ -6,6 +6,32 @@ import sys
 import argparse
 from . import core
 
+SELF_TEST_VOICE = "piper:en_US-joe-medium"
+
+
+def self_test(out_wav: str, voice: str, text: str) -> int:
+    """Speak `text` with an installed offline voice into `out_wav` (no audio device needed).
+    Exit code: 0 = audio written, 1 = synthesis failed (details in `out_wav`.err),
+    2 = the voice is not an installed offline voice. The packaged EXE has no console,
+    so the result is reported only through the exit code and the .err file."""
+    import traceback
+    import wave
+    from . import localtts
+    try:
+        if not localtts.is_local(voice) or not localtts.is_installed(voice):
+            return 2
+        localtts.synthesize_to_wav(text, voice, out_wav)
+        with wave.open(out_wav, "rb") as w:
+            seconds = w.getnframes() / float(w.getframerate() or 1)
+        if seconds < 0.3:
+            raise RuntimeError(f"audio too short: {seconds:.2f} s")
+        return 0
+    except Exception:
+        with open(out_wav + ".err", "w", encoding="utf-8") as f:
+            f.write(traceback.format_exc())
+        return 1
+
+
 def main():
     parser = argparse.ArgumentParser(
         prog="fluentvoice",
@@ -26,8 +52,15 @@ def main():
 
     parser.add_argument("--check-update", action="store_true", help="Check GitHub for a newer FluentVoice Pro release")
     parser.add_argument("--version", "-V", action="store_true", help="Print the installed version")
+    # Build check (CI): synthesize with an installed offline voice into a WAV, no playback.
+    parser.add_argument("--self-test", metavar="WAV", help=argparse.SUPPRESS)
+    parser.add_argument("--voice", help=argparse.SUPPRESS)
 
     args = parser.parse_args()
+
+    if args.self_test:
+        sys.exit(self_test(args.self_test, args.voice or SELF_TEST_VOICE,
+                           " ".join(args.text) or "FluentVoice Pro self test."))
 
     if args.restart_tray:
         from .lifecycle import request_tray_restart
