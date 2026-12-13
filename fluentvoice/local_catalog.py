@@ -14,7 +14,17 @@ Kokoro voices named after other companies' voices (OpenAI, Google, Microsoft) ar
 Japanese voices are left out too: through sherpa-onnx they skip kanji (checked by transcribing them).
 """
 
-PIPER_BASE_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/"
+PIPER_REPO_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/"
+# Files are fetched from a fixed commit of the voices repo, never from "main": the Piper project
+# retrains and replaces voices there (from November 2026), and a replaced file no longer matches
+# its pinned SHA-256. This commit (2026-11-02) holds every voice as it was checked.
+PIPER_REVISION = "e7229f7d33a10e145e109b886d661984201ac3c4"
+# Voices added later, pinned to the commit they were checked at.
+PIPER_MODEL_REVISION = {
+    "pl_PL-gosia-medium": "787e2bde51f316fdd6727dbe37b765f37c766413",
+    "pl_PL-darkman-medium": "787e2bde51f316fdd6727dbe37b765f37c766413",
+    "pl_PL-mc_speech-medium": "787e2bde51f316fdd6727dbe37b765f37c766413",
+}
 PIPER_HOME = "https://github.com/OHF-Voice/piper1-gpl"
 PIPER_VOICES_HOME = "https://huggingface.co/rhasspy/piper-voices"
 
@@ -48,7 +58,16 @@ PIPER_MODELS = {
     "ko_KR-kss-medium": ("ko/ko_KR/kss/medium/ko_KR-kss-medium.onnx", "624fd774e26895f24bebae1bd9a3379e3394baeade4b584924f83e414096e2c9", 63221984, "153b5619d0580f824a59108d83ca19434de410eb8e4fe80325b58684fdc8a1df", 5232),
     "ml_IN-meera-medium": ("ml/ml_IN/meera/medium/ml_IN-meera-medium.onnx", "0c3e730f8294286694cac5d33f4c94d050ed8ea74c5fd6d0d492d38cb57b5102", 62950044, "ad51935143f548d139a84c6ad1702b757cbceb52701167c0c1c98bebda7203e6", 5045),
     "ml_IN-arjun-medium": ("ml/ml_IN/arjun/medium/ml_IN-arjun-medium.onnx", "e881130516a874306972a07dcf262e6900140430c5658131121744a80ef3f11b", 62950044, "2804f070954e56545e88101b70331d444402187899d0a6ff03e5d44bee813245", 5044),
+    "pl_PL-gosia-medium": ("pl/pl_PL/gosia/medium/pl_PL-gosia-medium.onnx", "d322ded1f1daffeab41bbacd43d6f62ac83a4a5d4d63a297aa39f345f506b358", 63221984, "f0cc2f4f53d60274a79bf6ec9d8d17c02e188ae3c7cc170f6d308a97526c351b", 6131),
+    "pl_PL-darkman-medium": ("pl/pl_PL/darkman/medium/pl_PL-darkman-medium.onnx", "cf757ee307e3a7c23d5d8f69934deab51683d01c1c6be376d3e13146020f1530", 63221984, "1208a7d257daba8d0a421e9f55ec8210db009d785cd4f7e0b0c9936b3168f1a0", 6133),
+    "pl_PL-mc_speech-medium": ("pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx", "4c926111b26753c1b0804bebc239ab490e9d5a16d1b1f5b6aed291cd884e370a", 63221984, "1271c137539ca544acb94d66cea23430b54be8011ce3fba41cff5c8dbed82a16", 6205),
 }
+
+
+def piper_url(model: str, path: str) -> str:
+    """Download URL of a file of `model`, at the commit the voice was checked at."""
+    return f"{PIPER_REPO_URL}{PIPER_MODEL_REVISION.get(model, PIPER_REVISION)}/{path}"
+
 
 # (voice id, name, family, gender, region, licence kind, licence, source)
 PIPER_VOICES = [
@@ -124,6 +143,15 @@ PIPER_VOICES = [
     ("piper:is_IS-bui-medium", "Búi", "icelandic", "Male", "", "free",
      "CC BY 4.0 (Talrómur)",
      "http://hdl.handle.net/20.500.12537/104"),
+    ("piper:pl_PL-gosia-medium", "Gosia", "polish", "Female", "", "free",
+     "CC0 1.0 (public domain dedication)",
+     "https://github.com/OHF-Voice/voice-datasets"),
+    ("piper:pl_PL-darkman-medium", "Darkman", "polish", "Male", "", "free",
+     "CC0 1.0 (public domain dedication)",
+     "https://github.com/OHF-Voice/voice-datasets"),
+    ("piper:pl_PL-mc_speech-medium", "MC Speech", "polish", "Male", "", "free",
+     "CC0 1.0 (public domain dedication)",
+     "https://www.kaggle.com/datasets/czyzi0/the-mc-speech-dataset"),
     ("piper:he_IL-saspeech-medium", "Shaul", "hebrew", "Male", "", "personal",
      "Non-commercial use only (SASPEECH, Israeli Public Broadcasting Corporation)",
      "https://www.openslr.org/134/"),

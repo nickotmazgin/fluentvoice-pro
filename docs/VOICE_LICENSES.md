@@ -46,6 +46,9 @@ Engine: [Piper](https://github.com/OHF-Voice/piper1-gpl) · Voices: [rhasspy/pip
 | Venkatesh · Male | Telugu | ✅ Free | CC BY 4.0 | <https://huggingface.co/datasets/ai4bharat/indicvoices_r> |
 | Ugla · Female | Icelandic | ✅ Free | CC BY 4.0 (Talrómur) | <http://hdl.handle.net/20.500.12537/104> |
 | Búi · Male | Icelandic | ✅ Free | CC BY 4.0 (Talrómur) | <http://hdl.handle.net/20.500.12537/104> |
+| Gosia · Female | Polish | ✅ Free | CC0 1.0 (public domain dedication) | <https://github.com/OHF-Voice/voice-datasets> |
+| Darkman · Male | Polish | ✅ Free | CC0 1.0 (public domain dedication) | <https://github.com/OHF-Voice/voice-datasets> |
+| MC Speech · Male | Polish | ✅ Free | CC0 1.0 (public domain dedication) | <https://www.kaggle.com/datasets/czyzi0/the-mc-speech-dataset> |
 | Shaul · Male | Hebrew | 🏠 Personal | Non-commercial use only (SASPEECH, Israeli Public Broadcasting Corporation) | <https://www.openslr.org/134/> |
 | Kareem · Male | Arabic (Jordan) | 🏠 Personal | Recordings' licence not stated by the author: personal use only | <https://github.com/AliMokhammad/arabicttstrain> |
 | KSS · Female | Korean | 🏠 Personal | CC BY-NC-SA 4.0 (non-commercial) | <https://www.kaggle.com/datasets/bryanpark/korean-single-speaker-speech-dataset> |

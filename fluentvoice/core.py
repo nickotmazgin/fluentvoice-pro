@@ -336,7 +336,7 @@ _LANGDETECT_FAMILY = {
     "pt": "portuguese", "ru": "cyrillic", "he": "hebrew", "ar": "arabic", "ja": "cjk",
     "zh-cn": "chinese", "zh-tw": "chinese", "ko": "korean",
     "hi": "hindi", "mr": "marathi", "bn": "bengali", "ta": "tamil", "te": "telugu",
-    "gu": "gujarati", "kn": "kannada", "ml": "malayalam", "th": "thai",
+    "gu": "gujarati", "kn": "kannada", "ml": "malayalam", "th": "thai", "pl": "polish",
 }
 
 # A language without its own voices here is only reported (and read by a Multilingual voice)
@@ -348,7 +348,7 @@ def detect_language(text: str) -> str:
     """Detect language for routing.
     Returns a voices.LANGUAGES key (english, hebrew, arabic, spanish, french, german, italian,
     portuguese, cyrillic = Russian, cjk = Japanese, chinese, korean, hindi, marathi, bengali,
-    tamil, telugu, gujarati, kannada, malayalam, thai, icelandic), or "other:<code>" for a
+    tamil, telugu, gujarati, kannada, malayalam, thai, icelandic, polish), or "other:<code>" for a
     language FluentVoice has no voices for (e.g. "other:nl" for Dutch; see voices.language_name).
     """
     script = detect_script(text)

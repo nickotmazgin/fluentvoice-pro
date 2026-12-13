@@ -37,6 +37,7 @@ LANGUAGES = {
     "malayalam": "Malayalam",
     "thai": "Thai",
     "icelandic": "Icelandic",
+    "polish": "Polish",
 }
 
 # Languages the detector (langdetect) knows but FluentVoice has no voices of their own for:
@@ -46,7 +47,7 @@ OTHER_LANGUAGE_NAMES = {
     "da": "Danish", "el": "Greek", "et": "Estonian", "fa": "Persian", "fi": "Finnish",
     "hr": "Croatian", "hu": "Hungarian", "id": "Indonesian", "lt": "Lithuanian", "lv": "Latvian",
     "mk": "Macedonian", "ne": "Nepali", "nl": "Dutch", "no": "Norwegian", "pa": "Punjabi",
-    "pl": "Polish", "ro": "Romanian", "sk": "Slovak", "sl": "Slovenian", "so": "Somali",
+    "ro": "Romanian", "sk": "Slovak", "sl": "Slovenian", "so": "Somali",
     "sq": "Albanian", "sv": "Swedish", "sw": "Swahili", "tl": "Tagalog", "tr": "Turkish",
     "uk": "Ukrainian", "ur": "Urdu", "vi": "Vietnamese",
 }
@@ -66,7 +67,7 @@ def language_name(language: str) -> str:
 
 # Languages written in Latin script: "Multilingual" voices read these natively,
 # so auto-routing leaves them alone.
-LATIN_FAMILIES = {"english", "spanish", "french", "german", "italian", "portuguese"}
+LATIN_FAMILIES = {"english", "spanish", "french", "german", "italian", "portuguese", "polish"}
 
 # Languages that share a script: auto-route can only see the script (Devanagari), so text
 # it detects as Hindi is left to a Marathi voice the user picked, and vice versa.
@@ -168,6 +169,9 @@ CATALOG = [
     # Icelandic
     ("is-IS-GunnarNeural", "Gunnar (Icelandic HD Male)", "icelandic"),
     ("is-IS-GudrunNeural", "Gudrun (Icelandic HD Female)", "icelandic"),
+    # Polish
+    ("pl-PL-MarekNeural", "Marek (Polish HD Male)", "polish"),
+    ("pl-PL-ZofiaNeural", "Zofia (Polish HD Female)", "polish"),
 ]
 
 DEFAULT_VOICE = "en-US-AndrewMultilingualNeural"
@@ -195,6 +199,7 @@ DEFAULT_PREFERRED = {
     "malayalam": "ml-IN-MidhunNeural",
     "thai": "th-TH-NiwatNeural",
     "icelandic": "is-IS-GunnarNeural",
+    "polish": "pl-PL-MarekNeural",
 }
 
 # Voices Microsoft retired → closest current voice (migrates saved settings).
@@ -232,6 +237,7 @@ SAMPLE_TEXT = {
     "malayalam": "FluentVoice Pro-ലേക്ക് സ്വാഗതം! ഉയർന്ന നിലവാരമുള്ള സ്വാഭാവിക ശബ്ദം സജീവമാണ്.",
     "thai": "ยินดีต้อนรับสู่ FluentVoice Pro! เสียงพูดธรรมชาติคุณภาพสูงเปิดใช้งานแล้ว",
     "icelandic": "Velkomin í FluentVoice Pro! Náttúrulega röddin er virk og hljóðgæðin eru frábær.",
+    "polish": "Witamy w FluentVoice Pro! Naturalny głos wysokiej jakości jest włączony.",
 }
 
 _BY_ID = {v: (label, fam) for v, label, fam in CATALOG}
@@ -241,7 +247,7 @@ _PREFIX_FAMILY = {
     "de-": "german", "it-": "italian", "pt-": "portuguese", "ru-": "cyrillic", "ja-": "cjk",
     "zh-": "chinese", "ko-": "korean", "hi-": "hindi", "mr-": "marathi", "bn-": "bengali",
     "ta-": "tamil", "te-": "telugu", "gu-": "gujarati", "kn-": "kannada", "ml-": "malayalam",
-    "th-": "thai", "is-": "icelandic",
+    "th-": "thai", "is-": "icelandic", "pl-": "polish",
 }
 
 
@@ -267,7 +273,7 @@ _OFFLINE_LANG = {"English": "english", "Hebrew": "hebrew", "Arabic": "arabic", "
                  "Russian": "cyrillic", "Japanese": "cjk", "Chinese": "chinese", "Korean": "korean",
                  "Hindi": "hindi", "Marathi": "marathi", "Bengali": "bengali", "Tamil": "tamil",
                  "Telugu": "telugu", "Gujarati": "gujarati", "Kannada": "kannada", "Malayalam": "malayalam",
-                 "Thai": "thai", "Icelandic": "icelandic"}
+                 "Thai": "thai", "Icelandic": "icelandic", "Polish": "polish"}
 
 
 def family_of(voice: str) -> str:
