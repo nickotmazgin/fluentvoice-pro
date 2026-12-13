@@ -846,7 +846,7 @@ class FluentVoiceSettingsWindow(ctk.CTk):
             voice_card,
             text="Used everywhere (Reader, tray, Auto-Read). With Smart Auto-Routing on, text in another "
                  "language is read by that language's Preferred Voice (Automation & System). "
-                 "Multilingual voices read English, Spanish, French, German, Italian and Portuguese themselves.",
+                 "Multilingual voices read English, Spanish, French, German, Italian, Portuguese and Polish themselves.",
             font=ctk.CTkFont(size=12),
             text_color="#C9D1D9",
             wraplength=860,
