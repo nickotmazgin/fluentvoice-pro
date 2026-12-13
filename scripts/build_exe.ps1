@@ -59,6 +59,14 @@ python -m PyInstaller `
   --exclude-module torch `
   "fluentvoice\__launcher__.py"
 
+# Offline Piper voices need espeak-ng's data next to the engine; without it every Piper voice
+# fails to speak. piper-tts 1.9 moved it from piper\ to piper_tts\, which --collect-data piper
+# misses, so stop the build if it is not there.
+$espeak = Get-ChildItem "dist\$Name\_internal" -Recurse -Filter "en_dict" -ErrorAction SilentlyContinue |
+  Where-Object { $_.DirectoryName -like "*espeak-ng-data*" }
+if (-not $espeak) { throw "Build check failed: Piper's espeak-ng-data (en_dict) is missing from dist\$Name." }
+Write-Host "Build check: Piper espeak-ng-data found ($($espeak[0].DirectoryName))."
+
 Write-Host ""
 Write-Host "Done. Output: dist\$Name\$Name.exe"
 Write-Host "Tip: run installer via: python -m fluentvoice.installer (dev) or ship dist\$Name folder."
