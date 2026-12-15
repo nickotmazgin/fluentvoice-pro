@@ -26,7 +26,7 @@ dependencies = [
     "pywin32>=306",
     "customtkinter>=6.0.0",
     "langdetect>=1.0.9",
-    "piper-tts>=1.8.0,<1.9",
+    "piper-tts>=1.8.0,<1.10",
     "sherpa-onnx>=1.13.0",
 ]
 
