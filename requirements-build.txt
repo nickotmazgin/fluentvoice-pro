@@ -29,7 +29,7 @@ Pillow==13.0.0
 piper-tts==1.8.0
 pluggy==1.7.0
 propcache==0.5.4
-protobuf==7.37.0
+protobuf==7.37.1
 pygments==2.21.0
 pyinstaller-hooks-contrib==2026.11
 pyinstaller==6.22.3
