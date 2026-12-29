@@ -30,7 +30,7 @@ piper-tts==1.8.0
 pluggy==1.7.0
 propcache==0.5.4
 protobuf==7.37.0
-pygments==2.21.0
+pygments==2.21.1
 pyinstaller-hooks-contrib==2026.11
 pyinstaller==6.22.3
 pystray==0.19.5
